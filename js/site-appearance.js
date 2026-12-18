@@ -1,7 +1,7 @@
 (()=>{const U='https://jpdfynaioepcmgqlqlht.supabase.co',K='sb_publishable_bDiXCzTT1gXO_xbVGhnAXg_Muy4lx03';
 const P={
 cyrela:{navy:'#000000',navyDark:'#171717',navyDeep:'#0A0A0A',gold:'#777777',goldLight:'#909090',light:'#FFFFFF',surface:'#FFFFFF',text:'#242424'},
-eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#B98257',goldLight:'#D19A70',light:'#FAFAF8',surface:'#FFFFFF',text:'#30241F'},
+eztec:{navy:'#D01239',navyDark:'#A80F2D',navyDeep:'#5C2D0A',gold:'#5C2D0A',goldLight:'#B98257',light:'#F3F3F3',surface:'#FFFFFF',text:'#333333'},
 tegra:{navy:'#000000',navyDark:'#171717',navyDeep:'#000000',gold:'#EBB92D',goldLight:'#F2CB65',light:'#F9F9F9',surface:'#FFFFFF',text:'#202020'},
 even:{navy:'#E70000',navyDark:'#74370F',navyDeep:'#542609',gold:'#97470F',goldLight:'#B75F28',light:'#F0F0F0',surface:'#FFFFFF',text:'#242424'},
 lavvi:{navy:'#24364A',navyDark:'#1A2938',navyDeep:'#111E2A',gold:'#B49A6A',goldLight:'#C7B087',light:'#F8F6F1',surface:'#FFFFFF',text:'#2D3033'},
@@ -32,6 +32,22 @@ if(s.theme_palette==='cyrela'){
  `;
 }else if(cyrelaStyle){cyrelaStyle.remove()}
 const brandStyleId='siteBrandControls';
+let eztecStyle=document.getElementById('siteEztecControls');
+if(s.theme_palette==='eztec'){
+ if(!eztecStyle){eztecStyle=document.createElement('style');eztecStyle.id='siteEztecControls';document.head.appendChild(eztecStyle)}
+ eztecStyle.textContent=`
+ body{background:#F3F3F3!important;color:#333!important}
+ .header{background:#fff!important;color:#555!important;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+ .header .nav a,.header .nav button,.header .menu a{color:#555!important}
+ .brand-text,.brand-text #siteBrandName{color:#D01239!important}
+ .brand-text small,.brand-text #siteBrandSub{color:#777!important}
+ .contact,.search-btn,.tab.active,.pagination button.active,.card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{background:#D01239!important;border-color:#D01239!important;color:#fff!important}
+ .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,.card .btn:hover,.card button:hover{background:#A80F2D!important;border-color:#A80F2D!important;color:#fff!important}
+ .tab{background:#fff!important;border-color:#ddd!important;color:#555!important}.tab.active{background:#F8E9ED!important;border-color:#F8E9ED!important;color:#D01239!important}
+ .all{color:#5C2D0A!important}
+ `;
+}else if(eztecStyle){eztecStyle.remove()}
+
 let brandStyle=document.getElementById(brandStyleId);
 if(['eztec','even'].includes(s.theme_palette)){
  const primary=p.navy,hover=p.navyDark,accent=p.gold;
