@@ -242,6 +242,26 @@ async function loadSiteSettings(){
     [['siteInstagram',s.instagram],['siteFacebook',s.facebook],['siteYoutube',s.youtube]].forEach(([id,url])=>{const el=document.getElementById(id);if(!el)return;if(url){el.href=url}else{el.classList.add('disabled')}});
   }catch(e){console.warn('Não foi possível carregar o perfil do site.',e)}
 }
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.data?.type!=='VSN_SITE_PREVIEW')return;
+ const s=event.data.settings||{};
+ if(window.applySiteAppearance)window.applySiteAppearance(s);
+ const name=s.site_name||'VSN Imóveis',parts=name.trim().split(/\s+/),main=parts.shift()||name,sub=parts.join(' ')||'IMÓVEIS';
+ const brand=document.getElementById('siteBrandName'),brandSub=document.getElementById('siteBrandSub');
+ if(brand)brand.textContent=main;if(brandSub)brandSub.textContent=sub;
+ const footerText=document.getElementById('siteFooterLogoText'),footerSub=document.getElementById('siteFooterLogoSmall');
+ if(footerText)footerText.textContent=main;if(footerSub)footerSub.textContent=sub;
+ const hero=document.querySelector('.hero');
+ if(hero&&s.site_cover_url)hero.style.setProperty('--site-hero-image',"url('"+String(s.site_cover_url).replace(/'/g,"\\'")+"')");
+ else if(hero)hero.style.removeProperty('--site-hero-image');
+ const logo=document.getElementById('siteFooterLogo'),logoImg=document.getElementById('siteFooterLogoImg');
+ if(logo&&logoImg){if(s.logo_url){logo.classList.add('has-image');logoImg.src=s.logo_url;logoImg.alt=name}else{logo.classList.remove('has-image');logoImg.removeAttribute('src')}}
+ const photo=document.querySelector('.founder-photo');if(photo&&s.site_photo_url)photo.src=s.site_photo_url;
+ const phone=document.getElementById('siteFooterPhone');if(phone)phone.textContent=s.phone||s.whatsapp||'';
+ const email=document.getElementById('siteFooterEmail');if(email)email.textContent=s.email||'';
+ const about=document.querySelector('.about p');if(about&&s.about)about.textContent=s.about;
+ document.title=name+' | Pré-visualização';
+});
 loadSiteSettings();
 </script><div class="access-overlay" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessTitle" onclick="if(event.target===this)closeAccessModal()"><div class="access-box"><button class="access-close" type="button" aria-label="Fechar" onclick="closeAccessModal()">×</button><h2 id="accessTitle">Acessar minha conta</h2><p>Como você deseja entrar na VSN Imóveis?</p><div class="access-options"><button type="button" onclick="window.location.href='/admin/painel-login.html'">Sou corretor</button><button type="button" class="secondary" onclick="window.location.href='/proprietario/'">Sou proprietário</button></div></div></div><script>function openAccessModal(){const modal=document.getElementById("accessModal");if(modal){modal.classList.add("open");document.body.style.overflow="hidden"}}function closeAccessModal(){const modal=document.getElementById("accessModal");if(modal){modal.classList.remove("open");document.body.style.overflow=""}}</script><script>(function(){function loadAuth(){const auth=document.createElement('script');auth.src='/site-auth.js';auth.defer=true;document.body.appendChild(auth)}const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sdk.async=true;sdk.onload=loadAuth;sdk.onerror=function(){console.warn('Autenticação indisponível no momento; o site continua funcionando.')};document.head.appendChild(sdk)})();</script></body></html>
 

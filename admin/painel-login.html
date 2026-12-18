@@ -224,20 +224,40 @@ const SITE_APPEARANCE_FONTS=[
 function siteAppearanceMarkup(){
  const themes=SITE_APPEARANCE_THEMES.map(t=>'<label class="site-theme-option"><input type="radio" name="themePalette" value="'+t.id+'"><span><strong>'+t.name+'</strong><span class="site-theme-swatches"><i style="background:'+t.navy+'"></i><i style="background:'+t.gold+'"></i><i style="background:'+t.light+'"></i></span><small>Primária · destaque · fundo</small></span></label>').join('');
  const fonts=SITE_APPEARANCE_FONTS.map(f=>'<label class="site-font-option"><input type="radio" name="fontStyle" value="'+f.id+'"><span><strong>'+f.name+'</strong><span class="site-font-sample" style="font-family:\''+f.heading+'\',serif">Seu próximo imóvel</span><small>'+f.description+'</small></span></label>').join('');
- return '<div class="full site-appearance"><h2>Aparência do site</h2><p class="site-appearance-intro">Escolha as cores e o estilo das letras que serão aplicados ao site público.</p><label class="section-label">Paleta de cores</label><div class="site-theme-grid">'+themes+'</div><label class="section-label">Estilo das letras</label><div class="site-font-grid">'+fonts+'</div><div class="site-appearance-preview" id="siteAppearancePreview"><div class="site-appearance-preview-bar"><span class="site-appearance-preview-brand">VSN Imóveis</span><span>Comprar&nbsp;&nbsp; Alugar&nbsp;&nbsp; Contato</span></div><div class="site-appearance-preview-body"><strong id="siteAppearancePreviewHeading">Encontre seu próximo imóvel</strong><button type="button">Buscar imóveis</button></div></div></div>';
+ return '<div class="full site-appearance"><h2>Aparência do site</h2><p class="site-appearance-intro">Escolha as cores e o estilo das letras que serão aplicados ao site público.</p><label class="section-label">Paleta de cores</label><div class="site-theme-grid">'+themes+'</div><label class="section-label">Estilo das letras</label><div class="site-font-grid">'+fonts+'</div><div class="vsn-live-preview" style="margin-top:20px;border:1px solid var(--line);border-radius:14px;background:#f3f5f7;overflow:hidden"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line)"><div><strong style="display:block;font-size:14px">Visualização do site</strong><small style="color:var(--muted)">Prévia real · as mudanças ainda não foram publicadas</small></div><div style="display:flex;gap:7px"><button type="button" class="btn" data-preview-mode="desktop" style="padding:8px 12px;border-radius:8px">Desktop</button><button type="button" class="btn" data-preview-mode="mobile" style="padding:8px 12px;border-radius:8px">Celular</button><button type="button" class="btn" data-preview-refresh="true" style="padding:8px 12px;border-radius:8px">Atualizar</button></div></div><div id="siteLiveFrameWrap" style="padding:16px;display:flex;justify-content:center;min-height:560px"><iframe id="siteLiveFrame" title="Prévia real do site VSN Imóveis" src="/?vsnPreview=1" loading="eager" style="display:block;width:100%;height:680px;border:1px solid #d8dee3;border-radius:9px;background:#fff;transition:width .2s;box-shadow:0 4px 18px rgba(0,0,0,.08)"></iframe></div></div></div>';
+}
+function sendSitePreviewUpdate(){
+ const frame=document.getElementById('siteLiveFrame');if(!frame?.contentWindow)return;
+ const value=id=>document.getElementById(id)?.value?.trim()||'';
+ const fileUrl=id=>{const file=document.getElementById(id)?.files?.[0];return file?URL.createObjectURL(file):''};
+ const payload={type:'VSN_SITE_PREVIEW',settings:{
+  site_name:value('siteName')||'VSN Imóveis',logo_url:value('siteLogoUrl'),
+  phone:value('sitePhone'),whatsapp:value('siteWhatsapp'),email:value('siteEmail'),
+  instagram:value('siteInstagram'),facebook:value('siteFacebook'),youtube:value('siteYoutube'),
+  about:value('siteAbout'),theme_palette:document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'navy-gold',
+  font_style:document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern',
+  site_cover_url:fileUrl('siteCoverFile')||'',site_photo_url:fileUrl('sitePhotoFile')||''
+ }};
+ try{frame.contentWindow.postMessage(payload,location.origin)}catch(e){console.warn('Não foi possível atualizar a prévia do site.',e)}
 }
 function renderSiteAppearancePreview(){
- const themeId=document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'navy-gold',fontId=document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern';
- const theme=SITE_APPEARANCE_THEMES.find(x=>x.id===themeId)||SITE_APPEARANCE_THEMES[0],font=SITE_APPEARANCE_FONTS.find(x=>x.id===fontId)||SITE_APPEARANCE_FONTS[0];
  document.querySelectorAll('#siteSettingsPage .site-theme-option').forEach(x=>x.classList.toggle('selected',!!x.querySelector('input:checked')));
  document.querySelectorAll('#siteSettingsPage .site-font-option').forEach(x=>x.classList.toggle('selected',!!x.querySelector('input:checked')));
- const preview=document.getElementById('siteAppearancePreview');if(preview){preview.style.setProperty('--preview-navy',theme.navy);preview.style.setProperty('--preview-gold',theme.gold);preview.style.setProperty('--preview-light',theme.light)}
- const heading=document.getElementById('siteAppearancePreviewHeading');if(heading)heading.style.fontFamily="'"+font.heading+"',serif";
+ sendSitePreviewUpdate();
+}
+function setSitePreviewMode(mode){
+ const frame=document.getElementById('siteLiveFrame');if(!frame)return;
+ frame.style.width=mode==='mobile'?'390px':'100%';
+ document.querySelectorAll('#siteSettingsPage [data-preview-mode]').forEach(b=>{b.style.background=b.dataset.previewMode===mode?'#061d2d':'#eef0f2';b.style.color=b.dataset.previewMode===mode?'#fff':'#061d2d'});
 }
 function bindSiteAppearanceControls(){
  document.querySelectorAll('#siteSettingsPage [data-site-settings-tab]').forEach(button=>button.addEventListener('click',()=>switchSiteSettingsTab(button.dataset.siteSettingsTab)));
- document.querySelectorAll('#siteSettingsPage input[name="themePalette"],#siteSettingsPage input[name="fontStyle"]').forEach(x=>x.addEventListener('change',renderSiteAppearancePreview));
- renderSiteAppearancePreview();
+ document.querySelectorAll('#siteSettingsPage input[name="themePalette"],#siteSettingsPage input[name="fontStyle"],#siteSettingsPage input:not([type="file"]),#siteSettingsPage textarea').forEach(x=>{x.addEventListener('input',renderSiteAppearancePreview);x.addEventListener('change',renderSiteAppearancePreview)});
+ document.querySelectorAll('#siteSettingsPage input[type="file"]').forEach(x=>x.addEventListener('change',renderSiteAppearancePreview));
+ document.querySelectorAll('#siteSettingsPage [data-preview-mode]').forEach(b=>b.addEventListener('click',()=>setSitePreviewMode(b.dataset.previewMode)));
+ document.querySelector('#siteSettingsPage [data-preview-refresh]')?.addEventListener('click',()=>document.getElementById('siteLiveFrame')?.contentWindow?.location.reload());
+ const frame=document.getElementById('siteLiveFrame');if(frame)frame.addEventListener('load',()=>setTimeout(sendSitePreviewUpdate,500));
+ setSitePreviewMode('desktop');renderSiteAppearancePreview();
 }
 function switchSiteSettingsTab(tab){
   const profile=document.getElementById('siteProfileTab');
