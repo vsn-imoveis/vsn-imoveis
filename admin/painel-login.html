@@ -249,7 +249,7 @@ function siteAppearanceMarkup(){
  '<label class="section-label">Estilo das letras</label><div class="site-font-grid">'+fonts+'</div></section>'+
  '<section class="site-live-preview-panel"><div class="site-live-preview-head"><div><strong>Visualização do site</strong><small>Prévia real · alterações antes de publicar</small></div>'+
  '<div class="site-live-preview-actions"><button type="button" class="btn" data-preview-mode="desktop">Desktop</button><button type="button" class="btn" data-preview-mode="mobile">Celular</button>'+
- '<div style="display:flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid #e3e6e8;border-radius:8px;background:#f8f9fa"><button type="button" data-preview-zoom-step="-10" aria-label="Diminuir zoom">−</button><input id="sitePreviewZoom" type="range" min="60" max="140" step="5" value="100" aria-label="Zoom da prévia"><button type="button" data-preview-zoom-step="10" aria-label="Aumentar zoom">+</button><strong id="sitePreviewZoomValue" style="min-width:34px;text-align:center;font-size:11px">100%</strong></div>'+
+ '<div style="display:flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid #e3e6e8;border-radius:8px;background:#f8f9fa"><button type="button" data-preview-zoom-step="-10" aria-label="Diminuir zoom">−</button><input id="sitePreviewZoom" type="range" min="60" max="140" step="5" value="60" aria-label="Zoom da prévia"><button type="button" data-preview-zoom-step="10" aria-label="Aumentar zoom">+</button><strong id="sitePreviewZoomValue" style="min-width:34px;text-align:center;font-size:11px">60%</strong></div>'+
  '<button type="button" class="btn" data-preview-refresh="true">Atualizar</button></div></div>'+
  '<div id="siteLiveFrameWrap" class="site-live-preview-canvas"><iframe id="siteLiveFrame" title="Prévia real do site VSN Imóveis" src="/?vsnPreview=1" loading="eager"></iframe></div></section></div></div>';
 }
@@ -292,7 +292,7 @@ function bindSiteAppearanceControls(){
  document.querySelectorAll('#siteSettingsPage [data-preview-zoom-step]').forEach(b=>b.addEventListener('click',()=>setSitePreviewZoom((Number(zoomSlider?.value)||100)+Number(b.dataset.previewZoomStep))));
  document.querySelector('#siteSettingsPage [data-preview-refresh]')?.addEventListener('click',()=>document.getElementById('siteLiveFrame')?.contentWindow?.location.reload());
  const frame=document.getElementById('siteLiveFrame');if(frame)frame.addEventListener('load',()=>setTimeout(sendSitePreviewUpdate,500));
- setSitePreviewMode('desktop');setSitePreviewZoom(100);renderSiteAppearancePreview();
+ setSitePreviewMode('desktop');setSitePreviewZoom(60);renderSiteAppearancePreview();
 }
 function switchSiteSettingsTab(tab){
   const profile=document.getElementById('siteProfileTab');
