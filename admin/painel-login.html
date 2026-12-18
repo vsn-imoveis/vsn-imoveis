@@ -318,7 +318,7 @@ async function openSettingsSection(tab){
   if(currentProfile?.role!=='admin')return false;
   if(tab==='site'){
     A.innerHTML='<div id="siteSettingsPage">'+
-      '<div class="head"><div><h1>Perfil do site</h1><p>Configure as informações institucionais e os canais de contato exibidos no site.</p></div></div>'+' <div class="site-profile-tabs" role="tablist" aria-label="Configurações do site"><button type="button" class="site-profile-tab active" role="tab" aria-selected="true" data-site-settings-tab="profile">Perfil</button><button type="button" class="site-profile-tab" role="tab" aria-selected="false" data-site-settings-tab="appearance">Layout / Cores</button></div>'+
+      '<div class="head" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h1>Perfil do site</h1><p>Configure as informações institucionais e os canais de contato exibidos no site.</p></div><button type="button" class="btn red" data-save-site-profile-top onclick="saveSiteProfile()">Salvar alterações</button></div>'+' <div class="site-profile-tabs" role="tablist" aria-label="Configurações do site"><button type="button" class="site-profile-tab active" role="tab" aria-selected="true" data-site-settings-tab="profile">Perfil</button><button type="button" class="site-profile-tab" role="tab" aria-selected="false" data-site-settings-tab="appearance">Layout / Cores</button></div>'+
 
       '<div id="siteProfileTab" class="site-profile-tab-panel"><div class="card"><div class="grid">'+
       '<div><label>Empresa / Imobiliária</label><input id="siteName" placeholder="VSN Imóveis"></div>'+
@@ -477,8 +477,8 @@ async function loadSiteProfile(){
 }
 async function saveSiteProfile(){
   if(currentProfile?.role!=='admin')return;
-  const btn=document.querySelector('#siteSettingsPage .profile-actions .red');
-  if(btn){btn.disabled=true;btn.textContent='Salvando...'}
+  const buttons=document.querySelectorAll('#siteSettingsPage .profile-actions .red,#siteSettingsPage [data-save-site-profile-top]');
+  buttons.forEach(btn=>{btn.disabled=true;btn.dataset.originalText=btn.textContent;btn.textContent='Salvando...'});
   try{
     const current=await S.from('site_settings').select('site_photo_url,site_cover_url,site_share_image_url').eq('id',true).maybeSingle();
     if(current.error)throw current.error;
@@ -517,7 +517,7 @@ async function saveSiteProfile(){
   }catch(error){
     toast('Não foi possível salvar: '+(error.message||error),'err');
   }finally{
-    if(btn){btn.disabled=false;btn.textContent='Salvar perfil do site'}
+    buttons.forEach(btn=>{btn.disabled=false;btn.textContent=btn.dataset.originalText||'Salvar perfil do site'});
   }
 }
 function closeProfile(){
