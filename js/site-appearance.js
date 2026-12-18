@@ -1,12 +1,12 @@
 (()=>{const U='https://jpdfynaioepcmgqlqlht.supabase.co',K='sb_publishable_bDiXCzTT1gXO_xbVGhnAXg_Muy4lx03';
 const P={
-cyrela:{navy:'#000000',navyDark:'#171717',navyDeep:'#0A0A0A',gold:'#777777',goldLight:'#909090',light:'#FFFFFF',surface:'#FFFFFF',text:'#242424'},
-eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#B98257',goldLight:'#D19A70',light:'#FAF8F3',surface:'#FFFFFF',text:'#30241F'},
+cyrela:{navy:'#C8102E',navyDark:'#A20D25',navyDeep:'#76091B',gold:'#E8600A',goldLight:'#F0803A',light:'#FFFFFF',surface:'#FFFFFF',text:'#262626'},
+eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#5C2D0A',goldLight:'#754019',light:'#FAFAF8',surface:'#FFFFFF',text:'#30241F'},
 tegra:{navy:'#000000',navyDark:'#171717',navyDeep:'#000000',gold:'#EBB92D',goldLight:'#F2CB65',light:'#F9F9F9',surface:'#FFFFFF',text:'#202020'},
 even:{navy:'#E70000',navyDark:'#97470F',navyDeep:'#6E320B',gold:'#97470F',goldLight:'#B75F28',light:'#F0F0F0',surface:'#FFFFFF',text:'#242424'},
-lavvi:{navy:'#24364A',navyDark:'#1A2938',navyDeep:'#111E2A',gold:'#B49A6A',goldLight:'#C7B087',light:'#F8F6F1',surface:'#FFFFFF',text:'#2D3033'},
-lindenberg:{navy:'#393735',navyDark:'#292725',navyDeep:'#1E1D1C',gold:'#A9875C',goldLight:'#C0A17A',light:'#F4F0E8',surface:'#FFFFFF',text:'#34312D'},
-mitre:{navy:'#1A1A1A',navyDark:'#333333',navyDeep:'#111111',gold:'#8A8177',goldLight:'#A69D93',light:'#F5F3EF',surface:'#FFFFFF',text:'#252525'}
+lavvi:{navy:'#1A2D4A',navyDark:'#142238',navyDeep:'#0D1726',gold:'#C9A84C',goldLight:'#D9BD78',light:'#FDFCF8',surface:'#FFFFFF',text:'#292929'},
+lindenberg:{navy:'#8B2635',navyDark:'#6D1E2A',navyDeep:'#4C151E',gold:'#D4AF7A',goldLight:'#E1C69E',light:'#FAF8F5',surface:'#FFFFFF',text:'#302B29'},
+mitre:{navy:'#1A1A1A',navyDark:'#333333',navyDeep:'#111111',gold:'#5A5A5A',goldLight:'#8A8177',light:'#F5F3EF',surface:'#FFFFFF',text:'#252525'}
 };
 const F={
 modern:{body:'Manrope',heading:'Montserrat'},classic:{body:'Lato',heading:'Playfair Display'},editorial:{body:'Source Sans 3',heading:'Merriweather'},minimal:{body:'Inter',heading:'Inter'},
