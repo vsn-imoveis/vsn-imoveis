@@ -289,7 +289,7 @@ function sendSitePreviewUpdate(){
   site_name:value('siteName')||'VSN Imóveis',logo_url:value('siteLogoUrl'),
   phone:value('sitePhone'),whatsapp:value('siteWhatsapp'),email:value('siteEmail'),
   instagram:value('siteInstagram'),facebook:value('siteFacebook'),youtube:value('siteYoutube'),
-  about:value('siteAbout'),theme_palette:document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'cyrela',theme_colors:getSelectedSitePalette(),
+  about:value('siteAbout'),theme_palette:document.getElementById('siteCustomPaletteEnabled')?.checked?'custom:'+JSON.stringify(getSelectedSitePalette()):(document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'cyrela'),theme_colors:getSelectedSitePalette(),
   font_style:document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern',
   site_cover_url:fileUrl('siteCoverFile')||'',site_photo_url:fileUrl('sitePhotoFile')||''
  }};
@@ -324,8 +324,9 @@ function setSitePreviewMode(mode){
 function restoreSiteAppearanceDefaults(){
  const defaults={siteColorPrimary:'#061D2D',siteColorSecondary:'#082438',siteColorAccent:'#D3AA62',siteColorBackground:'#FFFFFF',siteColorSurface:'#F7F8F9',siteColorText:'#0B2940'};
  Object.entries(defaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;const hex=document.querySelector('#siteSettingsPage [data-hex-for="'+id+'"]');if(hex)hex.value=value});
+ document.querySelectorAll('#siteSettingsPage input[name="themePalette"]').forEach(x=>x.checked=false);
  document.getElementById('siteCustomPaletteEnabled').checked=true;
- document.querySelector('#siteSettingsPage input[name="fontStyle"][value="modern"]')?.click();
+ const modern=document.querySelector('#siteSettingsPage input[name="fontStyle"][value="modern"]');if(modern)modern.checked=true;
  document.querySelectorAll('#siteSettingsPage [data-appearance-pane]').forEach(x=>x.hidden=x.dataset.appearancePane!=='custom');
  document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(x=>x.classList.toggle('active',x.dataset.appearanceTab==='custom'));
  renderSiteAppearancePreview();
