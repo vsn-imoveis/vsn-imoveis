@@ -317,6 +317,7 @@ function bindSiteAppearanceControls(){
  document.querySelectorAll('#siteSettingsPage [data-site-settings-tab]').forEach(button=>button.addEventListener('click',()=>switchSiteSettingsTab(button.dataset.siteSettingsTab)));
  document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(button=>button.addEventListener('click',()=>{const tab=button.dataset.appearanceTab;document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(x=>x.classList.toggle('active',x===button));document.querySelectorAll('#siteSettingsPage [data-appearance-pane]').forEach(x=>x.hidden=x.dataset.appearancePane!==tab)}));
  document.querySelectorAll('#siteSettingsPage input[type="color"]').forEach(input=>input.addEventListener('input',()=>{document.getElementById('siteCustomPaletteEnabled').checked=true;renderSiteAppearancePreview()}));
+ document.querySelectorAll('#siteSettingsPage input[name="themePalette"]').forEach(input=>input.addEventListener('change',()=>{document.getElementById('siteCustomPaletteEnabled').checked=false;renderSiteAppearancePreview()}));
 
  document.querySelectorAll('#siteSettingsPage input[name="themePalette"],#siteSettingsPage input[name="fontStyle"],#siteSettingsPage input:not([type="file"]),#siteSettingsPage textarea').forEach(x=>{x.addEventListener('input',renderSiteAppearancePreview);x.addEventListener('change',renderSiteAppearancePreview)});
  document.querySelectorAll('#siteSettingsPage input[type="file"]').forEach(x=>x.addEventListener('change',renderSiteAppearancePreview));
