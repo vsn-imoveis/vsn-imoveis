@@ -8,9 +8,10 @@ lavvi:{name:'Lavvi',primary:'#1A2D4A',secondary:'#C9A84C',accent:'#C9A84C',backg
 lindenberg:{name:'Adolpho Lindenberg',primary:'#8B2635',secondary:'#D4AF7A',accent:'#D4AF7A',background:'#FAF8F5',surface:'#FFFFFF',text:'#302B29',cta:'#8B2635',heading:'EB Garamond',body:'Libre Baskerville',status:'Paleta clássica e fontes são hipóteses, não confirmadas.'},
 mitre:{name:'Mitre Realty',primary:'#1A1A1A',secondary:'#5A5A5A',accent:'#8A8177',background:'#F5F3EF',surface:'#FFFFFF',text:'#252525',cta:'#1A1A1A',heading:'Raleway',body:'Nunito Sans',status:'Preto/cinza/tons naturais aproximados; fontes não confirmadas.'}
 };
+const defaultTheme={primary:'#071F2D',secondary:'#D6B36A',accent:'#E6C77F',background:'#F7F5F0',surface:'#FFFFFF',text:'#0B2940',cta:'#071F2D',heading:'Montserrat',body:'Manrope',overlay:.35};
 const labels={primary:'Principal',secondary:'Secundária',accent:'Destaque',background:'Fundo',surface:'Cards',text:'Texto',cta:'Botão'};
 const fonts=['Inter','Manrope','Montserrat','Playfair Display','Merriweather','Source Sans 3','Sarabun','Roboto','DM Sans','Cormorant Garamond','EB Garamond','Libre Baskerville','Nunito Sans','Raleway','Oswald','Lato'];
-let id='cyrela',state={...themes.cyrela};
+let id='navy-gold',state={...defaultTheme};
 const $=id=>document.getElementById(id), root=$('newVisualEditor');
 if(!root)return;
 function tab(name){root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));root.querySelectorAll('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==name)}
@@ -24,8 +25,8 @@ fonts.forEach(f=>{ $('brandHeading').add(new Option(f,f));$('brandBody').add(new
 root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
 ['brandHeading','brandBody','brandWeight','brandSpacing','brandUpper','brandCardRadius','brandButtonRadius','brandOverlay'].forEach(k=>$(k).addEventListener('input',custom));
 root.querySelectorAll('[data-device]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-device]').forEach(x=>x.classList.toggle('active',x===b));$('brandPreview').classList.toggle('mobile',b.dataset.device==='mobile')}));
-$('brandRestore').addEventListener('click',()=>{id='cyrela';state={...themes.cyrela};drawThemes();load();paint();tab('presets')});
+$('brandRestore').addEventListener('click',()=>{id='navy-gold';state={...defaultTheme};drawThemes();load();paint();tab('presets')});
 $('brandSave').addEventListener('click',async()=>{const b=$('brandSave');b.disabled=true;try{const {error}=await S.from('site_settings').update({theme_palette:id,font_style:id==='eztec'?'eztec':id==='tegra'?'tegra':'modern',theme_customization:config(),updated_at:new Date().toISOString()}).eq('id',true);if(error)throw error;const m=$('msg');m.textContent='Identidade visual salva para este site.';m.style.display='block'}catch(e){alert('Não foi possível salvar: '+e.message)}finally{b.disabled=false}});
-async function init(){try{const {data,error}=await S.from('site_settings').select('theme_palette,theme_customization').eq('id',true).maybeSingle();if(error)throw error;if(data){id=data.theme_palette||'cyrela';state={...(themes[id]||themes.cyrela)};const c=data.theme_customization||{};Object.assign(state,c.colors||{});Object.assign(state,{heading:c.fonts?.heading||state.heading,body:c.fonts?.body||state.body,headingWeight:c.typography?.headingWeight,headingSpacing:c.typography?.headingSpacing,uppercase:c.typography?.uppercase,cardRadius:c.shape?.cardRadius,buttonRadius:c.shape?.buttonRadius,overlay:c.overlayOpacity})}drawThemes();load();paint()}catch(e){console.warn('Configuração visual:',e)}}
+async function init(){try{const {data,error}=await S.from('site_settings').select('theme_palette,theme_customization').eq('id',true).maybeSingle();if(error)throw error;if(data){id=data.theme_palette||'navy-gold';state={...(themes[id]||defaultTheme)};const c=data.theme_customization||{};Object.assign(state,c.colors||{});Object.assign(state,{heading:c.fonts?.heading||state.heading,body:c.fonts?.body||state.body,headingWeight:c.typography?.headingWeight,headingSpacing:c.typography?.headingSpacing,uppercase:c.typography?.uppercase,cardRadius:c.shape?.cardRadius,buttonRadius:c.shape?.buttonRadius,overlay:c.overlayOpacity})}drawThemes();load();paint()}catch(e){console.warn('Configuração visual:',e)}}
 init();
 })();
