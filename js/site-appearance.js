@@ -27,12 +27,12 @@ if(s.theme_palette==='cyrela'){
  cyrelaStyle.textContent=`
  .contact,.search-btn,.tab.active,.pagination button.active,
  .card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{
-   background:#000!important;border-color:#000!important;color:#fff!important;
+   background:var(--site-cta,#C8102E)!important;border-color:var(--site-cta,#C8102E)!important;color:#fff!important;
  }
  .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,
- .card .btn:hover,.card button:hover{background:#292929!important;border-color:#292929!important;color:#fff!important}
+ .card .btn:hover,.card button:hover{background:var(--navy-dark,#A20D25)!important;border-color:var(--navy-dark,#A20D25)!important;color:#fff!important}
  .tab{background:#fff!important;border-color:#d8d8d8!important;color:#222!important}
- .tab.active{background:#000!important;border-color:#000!important;color:#fff!important}
+ .tab.active{background:var(--site-cta,#C8102E)!important;border-color:var(--site-cta,#C8102E)!important;color:#fff!important}
  .badge,.badge.loc{background:transparent!important;border:1px solid #fff!important;color:#fff!important}
  .hero .eyebrow{color:#fff!important}
  .field select:focus{border-color:#000!important;box-shadow:0 0 0 2px rgba(0,0,0,.12)!important}
