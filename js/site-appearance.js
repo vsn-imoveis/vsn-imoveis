@@ -19,6 +19,26 @@ function rgb(hex){const v=String(hex||'#000000').replace('#','');if(!/^[0-9a-f]{
 function apply(s){if(!s)return;const custom=s.theme_colors&&s.theme_colors.navy?s.theme_colors:parseCustom(s.theme_palette);const p=custom||P[s.theme_palette]||P.cyrela;const f=F[s.font_style]||F.modern;const style=document.documentElement.style;
 const vars={'--navy':p.navy,'--navy-dark':p.navyDark||p.navy,'--navy-deep':p.navyDeep||p.navyDark||p.navy,'--navy-rgb':rgb(p.navy),'--gold':p.gold,'--gold-light':p.goldLight||p.gold,'--text':p.text,'--text-rgb':rgb(p.text),'--site-surface':p.surface||p.light,'--site-background':p.light,'--site-footer':p.navyDark||p.navy,'--site-overlay-opacity':String(p.overlayOpacity??0.72),'--font-body':f.body,'--font-heading':f.heading};
 Object.entries(vars).forEach(([k,v])=>style.setProperty(k,v));
+const cyrelaStyleId='siteCyrelaControls';
+let cyrelaStyle=document.getElementById(cyrelaStyleId);
+if(s.theme_palette==='cyrela'){
+ if(!cyrelaStyle){cyrelaStyle=document.createElement('style');cyrelaStyle.id=cyrelaStyleId;document.head.appendChild(cyrelaStyle)}
+ cyrelaStyle.textContent=`
+ .contact,.search-btn,.tab.active,.pagination button.active,
+ .card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{
+   background:#000!important;border-color:#000!important;color:#fff!important;
+ }
+ .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,
+ .card .btn:hover,.card button:hover{background:#292929!important;border-color:#292929!important;color:#fff!important}
+ .tab{background:#fff!important;border-color:#d8d8d8!important;color:#222!important}
+ .tab.active{background:#000!important;border-color:#000!important;color:#fff!important}
+ .badge,.badge.loc{background:transparent!important;border:1px solid #fff!important;color:#fff!important}
+ .hero .eyebrow{color:#fff!important}
+ .field select:focus{border-color:#000!important;box-shadow:0 0 0 2px rgba(0,0,0,.12)!important}
+ .all{color:#222!important}
+ `;
+}else if(cyrelaStyle){cyrelaStyle.remove()}
+
 if(!document.getElementById('siteThemeFonts')){const l=document.createElement('link');l.id='siteThemeFonts';l.rel='stylesheet';l.href=FONT_CSS;document.head.appendChild(l)}
 if(!document.getElementById('siteThemeTypography')){const st=document.createElement('style');st.id='siteThemeTypography';st.textContent='body,button,input,select,textarea{font-family:var(--font-body),Arial,sans-serif!important}h1,h2,h3,h4,.section-title,.featured h2{font-family:var(--font-heading),Arial,sans-serif!important}.search,.property-card,.card,.modal-content{background-color:var(--site-surface,#fff)}';document.head.appendChild(st)}
 }
