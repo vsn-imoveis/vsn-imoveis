@@ -239,6 +239,13 @@ function bindSiteAppearanceControls(){
  renderSiteAppearancePreview();
 }
 async function openSettingsSection(tab){
+  if(!currentProfile){
+    const {data:{session}}=await S.auth.getSession();
+    if(session&&!window.__panelUserId)await panel(session);
+    if(!currentProfile&&window.__panelUserId){
+      await new Promise(resolve=>{const started=Date.now();const wait=()=>{if(currentProfile||Date.now()-started>10000)resolve();else setTimeout(wait,50)};wait()});
+    }
+  }
   if(currentProfile?.role!=='admin')return false;
   if(tab==='site'){
     A.innerHTML='<div id="siteSettingsPage">'+
