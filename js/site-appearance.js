@@ -19,6 +19,11 @@ function rgb(hex){const v=String(hex||'#000000').replace('#','');if(!/^[0-9a-f]{
 function apply(s){if(!s)return;const custom=s.theme_colors&&s.theme_colors.navy?s.theme_colors:parseCustom(s.theme_palette);const p=custom||P[s.theme_palette]||P.cyrela;const f=F[s.font_style]||F.modern;const style=document.documentElement.style;
 const vars={'--navy':p.navy,'--navy-dark':p.navyDark||p.navy,'--navy-deep':p.navyDeep||p.navyDark||p.navy,'--navy-rgb':rgb(p.navy),'--gold':p.gold,'--gold-light':p.goldLight||p.gold,'--text':p.text,'--text-rgb':rgb(p.text),'--site-surface':p.surface||p.light,'--site-background':p.light,'--site-footer':p.navyDark||p.navy,'--site-overlay-opacity':String(p.overlayOpacity??0.72),'--font-body':f.body,'--font-heading':f.heading};
 Object.entries(vars).forEach(([k,v])=>style.setProperty(k,v));
+const bannerPaletteStyleId='siteBannerNoGradient';
+let bannerPaletteStyle=document.getElementById(bannerPaletteStyleId);
+if(!bannerPaletteStyle){bannerPaletteStyle=document.createElement('style');bannerPaletteStyle.id=bannerPaletteStyleId;document.head.appendChild(bannerPaletteStyle)}
+bannerPaletteStyle.textContent=`.hero:before{background:var(--site-hero-image,url('/hero-v12.jpg')) center/cover no-repeat!important}`;
+
 const cyrelaStyleId='siteCyrelaControls';
 let cyrelaStyle=document.getElementById(cyrelaStyleId);
 if(s.theme_palette==='cyrela'){
