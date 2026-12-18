@@ -221,30 +221,7 @@ async function loadProperties(){
   }
 }
 loadProperties();;;;;</script><script>const modal=document.getElementById('modal'),form=document.getElementById('leadForm'),err=document.getElementById('err');function openModal(){modal.classList.add('open');document.body.style.overflow='hidden'}function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active')}));form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando...';err.textContent='';try{const fields=Object.fromEntries(new FormData(form));fields.mensagem=String(fields.mensagem||'').trim()||('Interesse informado pelo visitante: '+String(fields.interesse||'Contato pelo site')+'. Solicita continuidade do atendimento pelo WhatsApp.');const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields)});const result=await r.json().catch(()=>({}));if(!r.ok||!result.ok)throw Error(result.error||'Não foi possível registrar seu contato. Tente novamente.');const digits=String(window.siteWhatsAppNumber||'').replace(/\D/g,'');if(!digits)throw Error('O WhatsApp de atendimento não está configurado.');const destination=digits.startsWith('55')?digits:'55'+digits;const message='Olá! Preenchi o formulário no site da VSN Imóveis e gostaria de continuar o atendimento. Meu interesse é: '+fields.interesse+'. Pode me ajudar?';form.reset();closeModal();window.location.assign('https://wa.me/'+destination+'?text='+encodeURIComponent(message))}catch(x){err.textContent=x.message}finally{b.disabled=false;b.textContent='Enviar meu contato'}});</script><script id="site-settings-footer-script">
-window.applySiteAppearance=function(settings){
- const palettes={
- cyrela:{navy:'#4B4039',gold:'#D96C3F',light:'#F5F1EA',text:'#302B28'},
- eztec:{navy:'#596345',gold:'#B69A56',light:'#F5F3EA',text:'#30352A'},
- tegra:{navy:'#17443F',gold:'#C3A36B',light:'#F4F1E8',text:'#263B38'},
- even:{navy:'#123F43',gold:'#73A79B',light:'#F1F4F1',text:'#263B3B'},
- lavvi:{navy:'#142B43',gold:'#C6A15C',light:'#F6F2E9',text:'#253447'},
- lindenberg:{navy:'#393735',gold:'#A9875C',light:'#F4F0E8',text:'#34312D'},
- mitre:{navy:'#353331',gold:'#C69A55',light:'#F5F1E9',text:'#302E2B'}
- };
- const raw=settings.theme_palette||'cyrela';let palette=palettes[raw]||palettes.cyrela;
- if(String(raw).startsWith('custom:')){try{const custom=JSON.parse(String(raw).slice(7));if(custom.navy&&custom.gold&&custom.light&&custom.text)palette=custom}catch(e){}}
- if(settings.theme_colors&&settings.theme_colors.navy)palette=settings.theme_colors;
- const hexRgb=h=>{const n=parseInt(String(h).replace('#',''),16);return [(n>>16)&255,(n>>8)&255,n&255]};
- const darken=(hex,f)=>hexRgb(hex).map(v=>Math.round(v*f)).map(v=>v.toString(16).padStart(2,'0')).join('');
- const rgb=hexRgb(palette.navy),txt=hexRgb(palette.text);
- const root=document.documentElement.style;
- root.setProperty('--navy',palette.navy);root.setProperty('--gold',palette.gold);root.setProperty('--gold-light',palette.gold);root.setProperty('--navy-dark','#'+darken(palette.navy,.82));root.setProperty('--navy-deep','#'+darken(palette.navy,.68));root.setProperty('--text',palette.text);root.setProperty('--navy-rgb',rgb.join(','));root.setProperty('--text-rgb',txt.join(','));
- const fonts={modern:['Manrope','Montserrat'],classic:['Lato','Playfair Display'],editorial:['Source Sans 3','Merriweather'],minimal:['Inter','Inter'],luxury:['Montserrat','Cormorant Garamond'],architect:['DM Sans','DM Sans'],humanist:['Nunito Sans','Libre Baskerville'],urban:['Roboto','Oswald']};
- const pair=fonts[settings.font_style]||fonts.modern;root.setProperty('--font-body',"'"+pair[0]+"',Arial,sans-serif");root.setProperty('--font-heading',"'"+pair[1]+"',Georgia,serif");
- const family=(pair[0]+' '+pair[1]).replace(/ /g,'+');let link=document.getElementById('site-dynamic-fonts');if(!link){link=document.createElement('link');link.id='site-dynamic-fonts';link.rel='stylesheet';document.head.appendChild(link)}link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(pair[0]).replace(/%20/g,'+')+':wght@400;500;600;700;800&family='+encodeURIComponent(pair[1]).replace(/%20/g,'+')+':wght@400;500;600;700&display=swap';
- document.querySelectorAll('h1,h2,h3,h4,.hero-title,.section-title').forEach(el=>el.style.fontFamily="var(--font-heading)");
- document.body.style.fontFamily="var(--font-body)";
-};
+// A aparência é controlada por /js/site-appearance.js; não sobrescrever aqui.
 window.siteWhatsAppNumber='5511974116234';
 async function loadSiteSettings(){
   try{
