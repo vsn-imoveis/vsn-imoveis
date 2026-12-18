@@ -239,8 +239,8 @@ function siteAppearanceMarkup(){
  '.site-live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}'+
  '.site-live-preview-head strong{display:block;font-size:14px}.site-live-preview-head small{color:var(--muted);font-size:11px}'+
  '.site-live-preview-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.site-live-preview-actions button{padding:8px 10px!important;font-size:11px}'+
- '.site-live-preview-actions input[type=range]{width:88px;margin:0}.site-live-preview-canvas{padding:12px;display:flex;justify-content:center;min-height:calc(100vh - 235px);max-height:calc(100vh - 195px);overflow:auto;background:#f3f5f7}'+
- '.site-live-preview-canvas iframe{display:block;width:100%;height:calc(100vh - 250px);min-height:560px;border:1px solid #d8dee3;border-radius:9px;background:#fff;transition:width .2s,zoom .15s;box-shadow:0 4px 18px rgba(0,0,0,.08)}'+
+ '.site-live-preview-actions input[type=range]{width:88px;margin:0}.site-live-preview-canvas{padding:12px;display:flex;justify-content:center;align-items:stretch;height:calc(100vh - 225px);min-height:560px;max-height:none;overflow:auto;background:#f3f5f7}'+
+ '.site-live-preview-canvas iframe{display:block;width:100%;height:calc((100vh - 250px) / var(--site-preview-zoom,1));min-height:0;flex:1 0 auto;border:1px solid #d8dee3;border-radius:9px;background:#fff;transition:width .2s,zoom .15s;box-shadow:0 4px 18px rgba(0,0,0,.08)}'+
  '@media(max-width:1050px){.site-appearance-workspace{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:10px}.site-appearance-tools,.site-live-preview-panel{padding:11px}.site-live-preview-panel{padding:0}}'+
  '@media(max-width:760px){.site-appearance-workspace{grid-template-columns:1fr}.site-live-preview-panel{position:static}.site-live-preview-canvas{min-height:560px;max-height:72vh}.site-live-preview-canvas iframe{height:68vh;min-height:520px}.site-appearance-tools .site-theme-grid,.site-appearance-tools .site-font-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
  '</style><div class="full site-appearance"><div class="site-appearance-workspace">'+
@@ -275,7 +275,7 @@ function renderSiteAppearancePreview(){
 function setSitePreviewZoom(value){
  const frame=document.getElementById('siteLiveFrame');const slider=document.getElementById('sitePreviewZoom');const label=document.getElementById('sitePreviewZoomValue');
  const zoom=Math.max(60,Math.min(140,Number(value)||100));
- if(frame)frame.style.zoom=String(zoom/100);
+ if(frame){frame.style.zoom=String(zoom/100);frame.style.setProperty('--site-preview-zoom',String(zoom/100));}
  if(slider)slider.value=String(zoom);if(label)label.textContent=zoom+'%';
 }
 function setSitePreviewMode(mode){
