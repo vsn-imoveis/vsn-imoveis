@@ -1,6 +1,6 @@
 (()=>{const U='https://jpdfynaioepcmgqlqlht.supabase.co',K='sb_publishable_bDiXCzTT1gXO_xbVGhnAXg_Muy4lx03';
 const P={
-cyrela:{navy:'#C8102E',navyDark:'#9F1025',navyDeep:'#7E0D1D',gold:'#E8600A',goldLight:'#F27A35',light:'#F7F4EF',surface:'#FFFFFF',text:'#282321'},
+cyrela:{navy:'#000000',navyDark:'#171717',navyDeep:'#0A0A0A',gold:'#777777',goldLight:'#909090',light:'#FFFFFF',surface:'#FFFFFF',text:'#242424'},
 eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#B98257',goldLight:'#D19A70',light:'#FAF8F3',surface:'#FFFFFF',text:'#30241F'},
 tegra:{navy:'#000000',navyDark:'#171717',navyDeep:'#000000',gold:'#EBB92D',goldLight:'#F2CB65',light:'#F9F9F9',surface:'#FFFFFF',text:'#202020'},
 even:{navy:'#E70000',navyDark:'#97470F',navyDeep:'#6E320B',gold:'#97470F',goldLight:'#B75F28',light:'#F0F0F0',surface:'#FFFFFF',text:'#242424'},
