@@ -211,42 +211,62 @@ function switchProfileTab(tab){
   if(tab==='site') loadSiteProfile();
 }
 const SITE_APPEARANCE_THEMES=[
-{id:'navy-gold',name:'Marinho & Champagne',navy:'#071F2D',gold:'#D6B36A',light:'#F7F5F0'},
-{id:'green-bronze',name:'Verde & Bronze',navy:'#123B35',gold:'#B58A55',light:'#F6F3EB'},
-{id:'graphite-copper',name:'Grafite & Cobre',navy:'#282B2D',gold:'#B8754D',light:'#F3EEE8'},
-{id:'slate-terracotta',name:'Azul & Terracota',navy:'#344B5E',gold:'#B96E52',light:'#FAF6F0'},
-{id:'burgundy-gold',name:'Bordô & Ouro',navy:'#4A2636',gold:'#C6A15B',light:'#F5F0E8'}];
+{id:'cyrela',name:'Cyrela',reference:'Laranja, grafite e areia',navy:'#4B4039',gold:'#D96C3F',light:'#F5F1EA',text:'#302B28'},
+{id:'eztec',name:'EZTEC',reference:'Oliva, dourado e marfim',navy:'#596345',gold:'#B69A56',light:'#F5F3EA',text:'#30352A'},
+{id:'tegra',name:'Tegra',reference:'Verde profundo e champagne',navy:'#17443F',gold:'#C3A36B',light:'#F4F1E8',text:'#263B38'},
+{id:'even',name:'Even',reference:'Verde petróleo e névoa',navy:'#123F43',gold:'#73A79B',light:'#F1F4F1',text:'#263B3B'},
+{id:'lavvi',name:'Lavvi',reference:'Marinho, ouro e off-white',navy:'#142B43',gold:'#C6A15C',light:'#F6F2E9',text:'#253447'},
+{id:'lindenberg',name:'Adolpho Lindenberg',reference:'Chumbo, bronze e linho',navy:'#393735',gold:'#A9875C',light:'#F4F0E8',text:'#34312D'},
+{id:'mitre',name:'Mitre',reference:'Grafite e champagne',navy:'#353331',gold:'#C69A55',light:'#F5F1E9',text:'#302E2B'}];
 const SITE_APPEARANCE_FONTS=[
-{id:'modern',name:'Moderna',body:'Manrope',heading:'Montserrat',description:'Limpa e atual'},
+{id:'modern',name:'Moderna',body:'Manrope',heading:'Montserrat',description:'Contemporânea e limpa'},
 {id:'classic',name:'Clássica',body:'Lato',heading:'Playfair Display',description:'Elegante e tradicional'},
 {id:'editorial',name:'Editorial',body:'Source Sans 3',heading:'Merriweather',description:'Sofisticada e acolhedora'},
-{id:'minimal',name:'Essencial',body:'Inter',heading:'Inter',description:'Direta e contemporânea'}];
+{id:'minimal',name:'Essencial',body:'Inter',heading:'Inter',description:'Direta e minimalista'},
+{id:'luxury',name:'Luxo',body:'Montserrat',heading:'Cormorant Garamond',description:'Serifada e exclusiva'},
+{id:'architect',name:'Arquitetônica',body:'DM Sans',heading:'DM Sans',description:'Geométrica e precisa'},
+{id:'humanist',name:'Humanista',body:'Nunito Sans',heading:'Libre Baskerville',description:'Clássica sem perder leveza'},
+{id:'urban',name:'Urbana',body:'Roboto',heading:'Oswald',description:'Marcante e moderna'}];
+function parseCustomSitePalette(value){
+ if(!String(value||'').startsWith('custom:'))return null;
+ try{const p=JSON.parse(String(value).slice(7));return p&&p.navy&&p.gold&&p.light&&p.text?p:null}catch(e){return null}
+}
+function getSelectedSitePalette(){
+ const custom=parseCustomSitePalette(document.querySelector('#siteSettingsPage')?.dataset.savedPalette);
+ if(document.getElementById('siteCustomPaletteEnabled')?.checked){
+  return {navy:document.getElementById('siteColorPrimary')?.value||'#071F2D',gold:document.getElementById('siteColorAccent')?.value||'#D6B36A',light:document.getElementById('siteColorBackground')?.value||'#F7F5F0',text:document.getElementById('siteColorText')?.value||'#263746'};
+ }
+ const selected=document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'cyrela';
+ return SITE_APPEARANCE_THEMES.find(t=>t.id===selected)||SITE_APPEARANCE_THEMES[0];
+}
 function siteAppearanceMarkup(){
- const themes=SITE_APPEARANCE_THEMES.map(t=>'<label class="site-theme-option"><input type="radio" name="themePalette" value="'+t.id+'"><span><strong>'+t.name+'</strong><span class="site-theme-swatches"><i style="background:'+t.navy+'"></i><i style="background:'+t.gold+'"></i><i style="background:'+t.light+'"></i></span><small>Primária · destaque · fundo</small></span></label>').join('');
+ const themes=SITE_APPEARANCE_THEMES.map(t=>'<label class="site-theme-option"><input type="radio" name="themePalette" value="'+t.id+'"><span><strong>'+t.name+'</strong><small>'+t.reference+'</small><span class="site-theme-swatches"><i style="background:'+t.navy+'"></i><i style="background:'+t.gold+'"></i><i style="background:'+t.light+'"></i></span><small>'+t.navy+' · '+t.gold+'</small></span></label>').join('');
  const fonts=SITE_APPEARANCE_FONTS.map(f=>'<label class="site-font-option"><input type="radio" name="fontStyle" value="'+f.id+'"><span><strong>'+f.name+'</strong><span class="site-font-sample" style="font-family:\''+f.heading+'\',serif">Seu próximo imóvel</span><small>'+f.description+'</small></span></label>').join('');
  return '<style id="site-preview-workspace-css">'+
- '.site-appearance-workspace{display:grid;grid-template-columns:minmax(290px,.72fr) minmax(0,1.55fr);gap:16px;align-items:start}'+
+ '.site-appearance-workspace{display:grid;grid-template-columns:minmax(320px,.78fr) minmax(0,1.55fr);gap:16px;align-items:start}'+
  '.site-appearance-tools,.site-live-preview-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}'+
  '.site-appearance-tools h2{font-size:18px;margin:0 0 5px}.site-appearance-tools .site-appearance-intro{font-size:12px;line-height:1.5;margin:0 0 14px}'+
- '.site-appearance-tools .section-label{display:block;margin:14px 0 7px;font-size:12px}'+
- '.site-appearance-tools .site-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}'+
- '.site-appearance-tools .site-font-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}'+
- '.site-appearance-tools .site-theme-option,.site-appearance-tools .site-font-option{padding:9px;border-radius:9px}'+
- '.site-appearance-tools .site-theme-option strong,.site-appearance-tools .site-font-option strong{font-size:11px;margin-bottom:5px}'+
- '.site-appearance-tools .site-theme-swatches i{width:21px;height:14px}.site-appearance-tools .site-theme-option small,.site-appearance-tools .site-font-option small{font-size:10px}'+
- '.site-appearance-tools .site-font-sample{font-size:14px;margin:5px 0 2px}'+
- '.site-live-preview-panel{position:sticky;top:14px;padding:0;overflow:hidden}'+
- '.site-live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}'+
- '.site-live-preview-head strong{display:block;font-size:14px}.site-live-preview-head small{color:var(--muted);font-size:11px}'+
- '.site-live-preview-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.site-live-preview-actions button{padding:8px 10px!important;font-size:11px}'+
- '.site-live-preview-actions input[type=range]{width:88px;margin:0}.site-live-preview-canvas{padding:12px;display:flex;justify-content:center;align-items:stretch;height:calc(100vh - 225px);min-height:560px;max-height:none;overflow:auto;background:#f3f5f7}'+
- '.site-live-preview-canvas iframe{display:block;width:100%;height:calc((100vh - 250px) / var(--site-preview-zoom,1));min-height:0;flex:0 0 100%;max-width:none;border:1px solid #d8dee3;border-radius:9px;background:#fff;transition:width .2s,zoom .15s;box-shadow:0 4px 18px rgba(0,0,0,.08)}'+
- '@media(max-width:1050px){.site-appearance-workspace{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:10px}.site-appearance-tools,.site-live-preview-panel{padding:11px}.site-live-preview-panel{padding:0}}'+
+ '.site-appearance-tabs{display:flex;gap:6px;margin:12px 0;border-bottom:1px solid #e4e8eb;padding-bottom:8px}.site-appearance-tab{border:1px solid #e1e6e9;background:#f7f8f9;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer}.site-appearance-tab.active{background:#071f2d;color:#fff;border-color:#071f2d}'+
+ '.site-appearance-pane[hidden]{display:none}.site-appearance-tools .section-label{display:block;margin:12px 0 7px;font-size:12px}'+
+ '.site-appearance-tools .site-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}'+
+ '.site-appearance-tools .site-font-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}'+
+ '.site-appearance-tools .site-theme-option,.site-appearance-tools .site-font-option{padding:9px;border-radius:9px}.site-appearance-tools .site-theme-option strong,.site-appearance-tools .site-font-option strong{font-size:11px;margin-bottom:3px}.site-appearance-tools .site-theme-option small,.site-appearance-tools .site-font-option small{font-size:9px;display:block;margin-top:3px}.site-appearance-tools .site-theme-swatches i{width:22px;height:14px}.site-appearance-tools .site-font-sample{font-size:14px;margin:5px 0 2px}'+
+ '.site-custom-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.site-custom-color{border:1px solid #e2e6e9;border-radius:9px;padding:8px;display:flex;align-items:center;gap:8px;font-size:11px}.site-custom-color input{width:36px;height:30px;border:0;padding:0;background:none;cursor:pointer}.site-custom-help{font-size:10px;color:#64717a;line-height:1.45;margin:8px 0 12px}'+
+ '.site-live-preview-panel{position:sticky;top:14px;padding:0;overflow:hidden}.site-live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}.site-live-preview-head strong{display:block;font-size:14px}.site-live-preview-head small{color:var(--muted);font-size:11px}.site-live-preview-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.site-live-preview-actions button{padding:8px 10px!important;font-size:11px}.site-live-preview-actions input[type=range]{width:88px;margin:0}.site-live-preview-canvas{padding:12px;display:flex;justify-content:center;align-items:stretch;height:calc(100vh - 225px);min-height:560px;max-height:none;overflow:auto;background:#f3f5f7}.site-live-preview-canvas iframe{display:block;width:100%;height:calc((100vh - 250px) / var(--site-preview-zoom,1));min-height:0;flex:0 0 100%;max-width:none;border:1px solid #d8dee3;border-radius:9px;background:#fff;transition:width .2s,zoom .15s;box-shadow:0 4px 18px rgba(0,0,0,.08)}'+
+ '@media(max-width:1050px){.site-appearance-workspace{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:10px}.site-appearance-tools,.site-live-preview-panel{padding:11px}.site-live-preview-panel{padding:0}}'+
  '@media(max-width:760px){.site-appearance-workspace{grid-template-columns:1fr}.site-live-preview-panel{position:static}.site-live-preview-canvas{min-height:560px;max-height:72vh}.site-live-preview-canvas iframe{height:68vh;min-height:520px}.site-appearance-tools .site-theme-grid,.site-appearance-tools .site-font-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
  '</style><div class="full site-appearance"><div class="site-appearance-workspace">'+
- '<section class="site-appearance-tools"><h2>Ferramentas de aparência</h2><p class="site-appearance-intro">Escolha as cores e o estilo das letras. O site ao lado acompanha as alterações em tempo real.</p>'+
- '<label class="section-label">Paleta de cores</label><div class="site-theme-grid">'+themes+'</div>'+
- '<label class="section-label">Estilo das letras</label><div class="site-font-grid">'+fonts+'</div></section>'+
+ '<section class="site-appearance-tools"><h2>Identidade visual</h2><p class="site-appearance-intro">Escolha uma referência de alto padrão ou monte uma combinação própria. A prévia acompanha as alterações.</p>'+
+ '<div class="site-appearance-tabs"><button type="button" class="site-appearance-tab active" data-appearance-tab="presets">Paletas prontas</button><button type="button" class="site-appearance-tab" data-appearance-tab="custom">Personalizar</button></div>'+
+ '<div class="site-appearance-pane" data-appearance-pane="presets"><label class="section-label">Referências de construtoras de alto padrão</label><div class="site-theme-grid">'+themes+'</div></div>'+
+ '<div class="site-appearance-pane" data-appearance-pane="custom" hidden><p class="site-custom-help">Ajuste as quatro cores da identidade. Você também pode escolher a tipografia nesta aba. As cores personalizadas são salvas junto com o perfil.</p>'+
+ '<input type="checkbox" id="siteCustomPaletteEnabled" hidden><div class="site-custom-colors">'+
+ '<label class="site-custom-color">Cor principal <input type="color" id="siteColorPrimary" value="#071F2D"></label>'+
+ '<label class="site-custom-color">Destaque <input type="color" id="siteColorAccent" value="#D6B36A"></label>'+
+ '<label class="site-custom-color">Fundo <input type="color" id="siteColorBackground" value="#F7F5F0"></label>'+
+ '<label class="site-custom-color">Texto <input type="color" id="siteColorText" value="#263746"></label></div>'+
+ '<label class="section-label">Tipografia</label><div class="site-font-grid">'+fonts+'</div></div>'+
+ '<div class="site-appearance-pane" data-appearance-pane="presets"><label class="section-label">Estilo das letras</label><div class="site-font-grid">'+fonts+'</div></div></section>'+
  '<section class="site-live-preview-panel"><div class="site-live-preview-head"><div><strong>Visualização do site</strong><small>Prévia real · alterações antes de publicar</small></div>'+
  '<div class="site-live-preview-actions"><button type="button" class="btn" data-preview-mode="desktop">Desktop</button><button type="button" class="btn" data-preview-mode="mobile">Celular</button>'+
  '<div style="display:flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid #e3e6e8;border-radius:8px;background:#f8f9fa"><button type="button" data-preview-zoom-step="-10" aria-label="Diminuir zoom">−</button><input id="sitePreviewZoom" type="range" min="60" max="140" step="5" value="60" aria-label="Zoom da prévia"><button type="button" data-preview-zoom-step="10" aria-label="Aumentar zoom">+</button><strong id="sitePreviewZoomValue" style="min-width:34px;text-align:center;font-size:11px">60%</strong></div>'+
@@ -261,7 +281,7 @@ function sendSitePreviewUpdate(){
   site_name:value('siteName')||'VSN Imóveis',logo_url:value('siteLogoUrl'),
   phone:value('sitePhone'),whatsapp:value('siteWhatsapp'),email:value('siteEmail'),
   instagram:value('siteInstagram'),facebook:value('siteFacebook'),youtube:value('siteYoutube'),
-  about:value('siteAbout'),theme_palette:document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'navy-gold',
+  about:value('siteAbout'),theme_palette:document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'cyrela',theme_colors:getSelectedSitePalette(),
   font_style:document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern',
   site_cover_url:fileUrl('siteCoverFile')||'',site_photo_url:fileUrl('sitePhotoFile')||''
  }};
@@ -295,6 +315,9 @@ function setSitePreviewMode(mode){
 }
 function bindSiteAppearanceControls(){
  document.querySelectorAll('#siteSettingsPage [data-site-settings-tab]').forEach(button=>button.addEventListener('click',()=>switchSiteSettingsTab(button.dataset.siteSettingsTab)));
+ document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(button=>button.addEventListener('click',()=>{const tab=button.dataset.appearanceTab;document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(x=>x.classList.toggle('active',x===button));document.querySelectorAll('#siteSettingsPage [data-appearance-pane]').forEach(x=>x.hidden=x.dataset.appearancePane!==tab)}));
+ document.querySelectorAll('#siteSettingsPage input[type="color"]').forEach(input=>input.addEventListener('input',()=>{document.getElementById('siteCustomPaletteEnabled').checked=true;renderSiteAppearancePreview()}));
+
  document.querySelectorAll('#siteSettingsPage input[name="themePalette"],#siteSettingsPage input[name="fontStyle"],#siteSettingsPage input:not([type="file"]),#siteSettingsPage textarea').forEach(x=>{x.addEventListener('input',renderSiteAppearancePreview);x.addEventListener('change',renderSiteAppearancePreview)});
  document.querySelectorAll('#siteSettingsPage input[type="file"]').forEach(x=>x.addEventListener('change',renderSiteAppearancePreview));
  document.querySelectorAll('#siteSettingsPage [data-preview-mode]').forEach(b=>b.addEventListener('click',()=>setSitePreviewMode(b.dataset.previewMode)));
@@ -483,7 +506,11 @@ async function loadSiteProfile(){
   const {data,error}=await S.from('site_settings').select('*').eq('id',true).maybeSingle();
   if(error){toast('Não foi possível carregar o perfil do site: '+error.message,'err');return}
   const map={siteName:'site_name',siteLogoUrl:'logo_url',sitePhone:'phone',siteWhatsapp:'whatsapp',siteEmail:'email',siteCreci:'creci',siteInstagram:'instagram',siteFacebook:'facebook',siteYoutube:'youtube',siteAddress:'address',siteAbout:'about'};
-  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.value=(data&&data[map[id]])||''}); document.querySelectorAll('#siteSettingsPage input[name="themePalette"]').forEach(x=>x.checked=x.value===(data?.theme_palette||'navy-gold')); document.querySelectorAll('#siteSettingsPage input[name="fontStyle"]').forEach(x=>x.checked=x.value===(data?.font_style||'modern')); renderSiteAppearancePreview(); const p=document.getElementById('sitePhotoPreview'); if(p&&data?.site_photo_url){p.src=data.site_photo_url;p.style.display='block'} const cover=document.getElementById('siteCoverPreview'); const coverUrl=data?.site_cover_url||'/hero-v12.jpg'; if(cover&&coverUrl){cover.src=coverUrl;cover.style.display='block'} const share=document.getElementById('siteSharePreview'); const shareUrl=data?.site_share_image_url||'/logo-vsn-share.svg'; if(share){share.src=shareUrl;share.style.display='block';share.onerror=function(){if(this.src!==location.origin+'/logo-vsn-share.svg'){this.src='/logo-vsn-share.svg'}}}
+  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.value=(data&&data[map[id]])||''});
+  const savedCustom=parseCustomSitePalette(data?.theme_palette);const root=document.getElementById('siteSettingsPage');
+  if(savedCustom){root.dataset.savedPalette=data.theme_palette;document.getElementById('siteCustomPaletteEnabled').checked=true;document.getElementById('siteColorPrimary').value=savedCustom.navy;document.getElementById('siteColorAccent').value=savedCustom.gold;document.getElementById('siteColorBackground').value=savedCustom.light;document.getElementById('siteColorText').value=savedCustom.text;document.querySelectorAll('#siteSettingsPage [data-appearance-pane]').forEach(x=>x.hidden=x.dataset.appearancePane!=='custom');document.querySelectorAll('#siteSettingsPage [data-appearance-tab]').forEach(x=>x.classList.toggle('active',x.dataset.appearanceTab==='custom'))}
+  else{document.querySelectorAll('#siteSettingsPage input[name="themePalette"]').forEach(x=>x.checked=x.value===(data?.theme_palette||'cyrela'))}
+   document.querySelectorAll('#siteSettingsPage input[name="fontStyle"]').forEach(x=>x.checked=x.value===(data?.font_style||'modern')); renderSiteAppearancePreview(); const p=document.getElementById('sitePhotoPreview'); if(p&&data?.site_photo_url){p.src=data.site_photo_url;p.style.display='block'} const cover=document.getElementById('siteCoverPreview'); const coverUrl=data?.site_cover_url||'/hero-v12.jpg'; if(cover&&coverUrl){cover.src=coverUrl;cover.style.display='block'} const share=document.getElementById('siteSharePreview'); const shareUrl=data?.site_share_image_url||'/logo-vsn-share.svg'; if(share){share.src=shareUrl;share.style.display='block';share.onerror=function(){if(this.src!==location.origin+'/logo-vsn-share.svg'){this.src='/logo-vsn-share.svg'}}}
 }
 async function saveSiteProfile(){
   if(currentProfile?.role!=='admin')return;
@@ -519,7 +546,7 @@ async function saveSiteProfile(){
       if(up.error)throw up.error;
       sitePhotoUrl=S.storage.from('site-assets').getPublicUrl(path).data.publicUrl;
     }
-    const row={id:true,site_name:document.getElementById('siteName')?.value.trim()||'VSN Imóveis',logo_url:document.getElementById('siteLogoUrl')?.value.trim()||null,site_cover_url:siteCoverUrl,site_share_image_url:siteShareImageUrl,site_photo_url:sitePhotoUrl,phone:document.getElementById('sitePhone')?.value.trim()||null,whatsapp:document.getElementById('siteWhatsapp')?.value.trim()||null,email:document.getElementById('siteEmail')?.value.trim()||null,creci:document.getElementById('siteCreci')?.value.trim()||null,instagram:document.getElementById('siteInstagram')?.value.trim()||null,facebook:document.getElementById('siteFacebook')?.value.trim()||null,youtube:document.getElementById('siteYoutube')?.value.trim()||null,address:document.getElementById('siteAddress')?.value.trim()||null,about:document.getElementById('siteAbout')?.value.trim()||null,theme_palette:document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'navy-gold',font_style:document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern',updated_at:new Date().toISOString()};
+    const row={id:true,site_name:document.getElementById('siteName')?.value.trim()||'VSN Imóveis',logo_url:document.getElementById('siteLogoUrl')?.value.trim()||null,site_cover_url:siteCoverUrl,site_share_image_url:siteShareImageUrl,site_photo_url:sitePhotoUrl,phone:document.getElementById('sitePhone')?.value.trim()||null,whatsapp:document.getElementById('siteWhatsapp')?.value.trim()||null,email:document.getElementById('siteEmail')?.value.trim()||null,creci:document.getElementById('siteCreci')?.value.trim()||null,instagram:document.getElementById('siteInstagram')?.value.trim()||null,facebook:document.getElementById('siteFacebook')?.value.trim()||null,youtube:document.getElementById('siteYoutube')?.value.trim()||null,address:document.getElementById('siteAddress')?.value.trim()||null,about:document.getElementById('siteAbout')?.value.trim()||null,theme_palette:document.getElementById('siteCustomPaletteEnabled')?.checked?'custom:'+JSON.stringify(getSelectedSitePalette()):(document.querySelector('#siteSettingsPage input[name="themePalette"]:checked')?.value||'cyrela'),font_style:document.querySelector('#siteSettingsPage input[name="fontStyle"]:checked')?.value||'modern',updated_at:new Date().toISOString()};
     const {data:saved,error}=await S.from('site_settings').update(row).eq('id',true).select('*').maybeSingle();
     if(error)throw error;
     if(!saved)throw new Error('Configuração do site não encontrada.');
