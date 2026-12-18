@@ -235,6 +235,7 @@ function renderSiteAppearancePreview(){
  const heading=document.getElementById('siteAppearancePreviewHeading');if(heading)heading.style.fontFamily="'"+font.heading+"',serif";
 }
 function bindSiteAppearanceControls(){
+ document.querySelectorAll('#siteSettingsPage [data-site-settings-tab]').forEach(button=>button.addEventListener('click',()=>switchSiteSettingsTab(button.dataset.siteSettingsTab)));
  document.querySelectorAll('#siteSettingsPage input[name="themePalette"],#siteSettingsPage input[name="fontStyle"]').forEach(x=>x.addEventListener('change',renderSiteAppearancePreview));
  renderSiteAppearancePreview();
 }
@@ -262,7 +263,7 @@ async function openSettingsSection(tab){
   if(currentProfile?.role!=='admin')return false;
   if(tab==='site'){
     A.innerHTML='<div id="siteSettingsPage">'+
-      '<div class="head"><div><h1>Perfil do site</h1><p>Configure as informações institucionais e os canais de contato exibidos no site.</p></div></div>'+' <div class="site-profile-tabs" role="tablist" aria-label="Configurações do site"><button type="button" class="site-profile-tab active" role="tab" aria-selected="true" data-site-settings-tab="profile" onclick="switchSiteSettingsTab('profile')">Perfil</button><button type="button" class="site-profile-tab" role="tab" aria-selected="false" data-site-settings-tab="appearance" onclick="switchSiteSettingsTab('appearance')">Layout / Cores</button></div>'+
+      '<div class="head"><div><h1>Perfil do site</h1><p>Configure as informações institucionais e os canais de contato exibidos no site.</p></div></div>'+' <div class="site-profile-tabs" role="tablist" aria-label="Configurações do site"><button type="button" class="site-profile-tab active" role="tab" aria-selected="true" data-site-settings-tab="profile">Perfil</button><button type="button" class="site-profile-tab" role="tab" aria-selected="false" data-site-settings-tab="appearance">Layout / Cores</button></div>'+
 
       '<div id="siteProfileTab" class="site-profile-tab-panel"><div class="card"><div class="grid">'+
       '<div><label>Empresa / Imobiliária</label><input id="siteName" placeholder="VSN Imóveis"></div>'+
