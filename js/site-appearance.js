@@ -1,9 +1,9 @@
 (()=>{const U='https://jpdfynaioepcmgqlqlht.supabase.co',K='sb_publishable_bDiXCzTT1gXO_xbVGhnAXg_Muy4lx03';
 const P={
 cyrela:{navy:'#000000',navyDark:'#171717',navyDeep:'#0A0A0A',gold:'#777777',goldLight:'#909090',light:'#FFFFFF',surface:'#FFFFFF',text:'#242424'},
-eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#B98257',goldLight:'#D19A70',light:'#FAF8F3',surface:'#FFFFFF',text:'#30241F'},
+eztec:{navy:'#9B2335',navyDark:'#5C2D0A',navyDeep:'#3E1C00',gold:'#B98257',goldLight:'#D19A70',light:'#FAFAF8',surface:'#FFFFFF',text:'#30241F'},
 tegra:{navy:'#000000',navyDark:'#171717',navyDeep:'#000000',gold:'#EBB92D',goldLight:'#F2CB65',light:'#F9F9F9',surface:'#FFFFFF',text:'#202020'},
-even:{navy:'#E70000',navyDark:'#97470F',navyDeep:'#6E320B',gold:'#97470F',goldLight:'#B75F28',light:'#F0F0F0',surface:'#FFFFFF',text:'#242424'},
+even:{navy:'#E70000',navyDark:'#74370F',navyDeep:'#542609',gold:'#97470F',goldLight:'#B75F28',light:'#F0F0F0',surface:'#FFFFFF',text:'#242424'},
 lavvi:{navy:'#24364A',navyDark:'#1A2938',navyDeep:'#111E2A',gold:'#B49A6A',goldLight:'#C7B087',light:'#F8F6F1',surface:'#FFFFFF',text:'#2D3033'},
 lindenberg:{navy:'#393735',navyDark:'#292725',navyDeep:'#1E1D1C',gold:'#A9875C',goldLight:'#C0A17A',light:'#F4F0E8',surface:'#FFFFFF',text:'#34312D'},
 mitre:{navy:'#1A1A1A',navyDark:'#333333',navyDeep:'#111111',gold:'#8A8177',goldLight:'#A69D93',light:'#F5F3EF',surface:'#FFFFFF',text:'#252525'}
@@ -24,20 +24,26 @@ let cyrelaStyle=document.getElementById(cyrelaStyleId);
 if(s.theme_palette==='cyrela'){
  if(!cyrelaStyle){cyrelaStyle=document.createElement('style');cyrelaStyle.id=cyrelaStyleId;document.head.appendChild(cyrelaStyle)}
  cyrelaStyle.textContent=`
- .contact,.search-btn,.tab.active,.pagination button.active,
- .card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{
-   background:#000!important;border-color:#000!important;color:#fff!important;
- }
- .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,
- .card .btn:hover,.card button:hover{background:#292929!important;border-color:#292929!important;color:#fff!important}
- .tab{background:#fff!important;border-color:#d8d8d8!important;color:#222!important}
- .tab.active{background:#000!important;border-color:#000!important;color:#fff!important}
- .badge,.badge.loc{background:transparent!important;border:1px solid #fff!important;color:#fff!important}
- .hero .eyebrow{color:#fff!important}
- .field select:focus{border-color:#000!important;box-shadow:0 0 0 2px rgba(0,0,0,.12)!important}
- .all{color:#222!important}
+ .contact,.search-btn,.tab.active,.pagination button.active,.card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{background:#000!important;border-color:#000!important;color:#fff!important}
+ .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,.card .btn:hover,.card button:hover{background:#292929!important;border-color:#292929!important;color:#fff!important}
+ .tab{background:#fff!important;border-color:#d8d8d8!important;color:#222!important}.tab.active{background:#000!important;border-color:#000!important;color:#fff!important}
+ .badge,.badge.loc{background:transparent!important;border:1px solid #fff!important;color:#fff!important}.hero .eyebrow{color:#fff!important}
+ .field select:focus{border-color:#000!important;box-shadow:0 0 0 2px rgba(0,0,0,.12)!important}.all{color:#222!important}
  `;
 }else if(cyrelaStyle){cyrelaStyle.remove()}
+const brandStyleId='siteBrandControls';
+let brandStyle=document.getElementById(brandStyleId);
+if(['eztec','even'].includes(s.theme_palette)){
+ const primary=p.navy,hover=p.navyDark,accent=p.gold;
+ if(!brandStyle){brandStyle=document.createElement('style');brandStyle.id=brandStyleId;document.head.appendChild(brandStyle)}
+ brandStyle.textContent=`
+ .contact,.search-btn,.tab.active,.pagination button.active,.card .btn,.card button,.modal-content .btn-primary,.modal-content button.primary{background:${primary}!important;border-color:${primary}!important;color:#fff!important}
+ .contact:hover,.search-btn:hover,.tab.active:hover,.pagination button.active:hover,.card .btn:hover,.card button:hover{background:${hover}!important;border-color:${hover}!important;color:#fff!important}
+ .tab{background:#fff!important;border-color:#ddd!important;color:#242424!important}.tab.active{background:${primary}!important;border-color:${primary}!important;color:#fff!important}
+ .field select:focus{border-color:${primary}!important;box-shadow:0 0 0 2px ${primary}22!important}
+ .all{color:${accent}!important}
+ `;
+}else if(brandStyle){brandStyle.remove()}
 
 if(!document.getElementById('siteThemeFonts')){const l=document.createElement('link');l.id='siteThemeFonts';l.rel='stylesheet';l.href=FONT_CSS;document.head.appendChild(l)}
 if(!document.getElementById('siteThemeTypography')){const st=document.createElement('style');st.id='siteThemeTypography';st.textContent='body,button,input,select,textarea{font-family:var(--font-body),Arial,sans-serif!important}h1,h2,h3,h4,.section-title,.featured h2{font-family:var(--font-heading),Arial,sans-serif!important}.search,.property-card,.card,.modal-content{background-color:var(--site-surface,#fff)}';document.head.appendChild(st)}
