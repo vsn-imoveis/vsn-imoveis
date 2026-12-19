@@ -19,6 +19,7 @@ function rgb(hex){const v=String(hex||'#000000').replace('#','');if(!/^[0-9a-f]{
 function apply(s){if(!s)return;const custom=s.theme_colors&&s.theme_colors.navy?s.theme_colors:parseCustom(s.theme_palette);const p=custom||P[s.theme_palette]||P.cyrela;const f=F[s.font_style]||F.modern;const style=document.documentElement.style;
 const vars={'--navy':p.navy,'--navy-dark':p.navyDark||p.navy,'--navy-deep':p.navyDeep||p.navyDark||p.navy,'--navy-rgb':rgb(p.navy),'--gold':p.gold,'--gold-light':p.goldLight||p.gold,'--text':p.text,'--text-rgb':rgb(p.text),'--site-surface':p.surface||p.light,'--site-background':p.light,'--site-footer':p.footer||p.navyDark||p.navy,'--site-overlay-opacity':String(p.overlayOpacity??0.72),'--font-body':f.body,'--font-heading':f.heading};
 Object.entries(vars).forEach(([k,v])=>style.setProperty(k,v));
+document.documentElement.classList.add('site-theme-ready');
 const bannerPaletteStyleId='siteBannerNoGradient';
 let bannerPaletteStyle=document.getElementById(bannerPaletteStyleId);
 if(!bannerPaletteStyle){bannerPaletteStyle=document.createElement('style');bannerPaletteStyle.id=bannerPaletteStyleId;document.head.appendChild(bannerPaletteStyle)}
@@ -86,6 +87,6 @@ if(!document.getElementById('siteThemeFonts')){const l=document.createElement('l
 if(!document.getElementById('siteThemeTypography')){const st=document.createElement('style');st.id='siteThemeTypography';st.textContent='body,button,input,select,textarea{font-family:var(--font-body),Arial,sans-serif!important}h1,h2,h3,h4,.section-title,.featured h2{font-family:var(--font-heading),Arial,sans-serif!important}.search,.property-card,.card,.modal-content{background-color:var(--site-surface,#fff)}';document.head.appendChild(st)}
 }
 window.applySiteAppearance=apply;
-window.loadSiteAppearance=async function(){try{const r=await fetch(U+'/rest/v1/site_settings?select=theme_palette,font_style&id=eq.true',{headers:{apikey:K,Authorization:'Bearer '+K}});if(!r.ok)return;const rows=await r.json();if(rows&&rows[0])apply(rows[0])}catch(e){console.warn('Não foi possível carregar o tema do site.',e)}};
+window.loadSiteAppearance=async function(){try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),2500);const r=await fetch(U+'/rest/v1/site_settings?select=theme_palette,font_style&id=eq.true',{headers:{apikey:K,Authorization:'Bearer '+K},signal:controller.signal});clearTimeout(timer);if(!r.ok)return;const rows=await r.json();if(rows&&rows[0])apply(rows[0])}catch(e){console.warn('Não foi possível carregar o tema do site.',e)}finally{document.documentElement.classList.add('site-theme-ready')}};
 window.loadSiteAppearance();
 })();
