@@ -6,7 +6,8 @@ tegra:{navy:'#000000',navyDark:'#171717',navyDeep:'#000000',gold:'#EBB92D',goldL
 even:{navy:'#111111',navyDark:'#333333',navyDeep:'#000000',gold:'#83B487',goldLight:'#A5C9A7',light:'#F6F6F6',surface:'#FFFFFF',text:'#252525',footer:'#83B487'},
 lavvi:{navy:'#24364A',navyDark:'#1A2938',navyDeep:'#111E2A',gold:'#B49A6A',goldLight:'#C7B087',light:'#F8F6F1',surface:'#FFFFFF',text:'#2D3033'},
 lindenberg:{navy:'#393735',navyDark:'#292725',navyDeep:'#1E1D1C',gold:'#A9875C',goldLight:'#C0A17A',light:'#F4F0E8',surface:'#FFFFFF',text:'#34312D'},
-mitre:{navy:'#1A1A1A',navyDark:'#333333',navyDeep:'#111111',gold:'#8A8177',goldLight:'#A69D93',light:'#F5F3EF',surface:'#FFFFFF',text:'#252525'},\nhelbor:{navy:'#17365D',navyDark:'#102846',navyDeep:'#0A1C32',gold:'#B99A58',goldLight:'#36AEB0',light:'#F2F4F5',surface:'#FFFFFF',text:'#263442'}
+mitre:{navy:'#1A1A1A',navyDark:'#333333',navyDeep:'#111111',gold:'#8A8177',goldLight:'#A69D93',light:'#F5F3EF',surface:'#FFFFFF',text:'#252525'},
+helbor:{navy:'#17365D',navyDark:'#102846',navyDeep:'#0A1C32',gold:'#B99A58',goldLight:'#36AEB0',light:'#F2F4F5',surface:'#FFFFFF',text:'#263442'}
 };
 const F={
 modern:{body:'Manrope',heading:'Montserrat'},classic:{body:'Lato',heading:'Playfair Display'},editorial:{body:'Source Sans 3',heading:'Merriweather'},minimal:{body:'Inter',heading:'Inter'},
